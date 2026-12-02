@@ -10,6 +10,16 @@
 } |>
   suppressPackageStartupMessages()
 
+# conectarse a la base
+db_con <- DBI::dbConnect(
+  RPostgres::Postgres(),
+  dbname = "postgres",
+  host = Sys.getenv("db_host"),
+  port = Sys.getenv("db_port"),
+  user = Sys.getenv("db_user"),
+  password = Sys.getenv("db_pass")
+)
+
 
 # interfaz ----
 ui <- page_fluid(
@@ -99,48 +109,60 @@ server <- function(input, output, session) {
   # validar si es un correo válido
   validar <- reactive({
     req(input$correo)
+    req(nchar(input$correo) > 4)
+
     message("validando correo")
     stringr::str_detect(correo(), "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")
   }) |>
     bindEvent(input$guardar)
 
-  # mensaje ----
-  output$resultado <- renderUI({
-    req(input$guardar)
-
-    if (validar()) {
-      message("correo válido: ", correo())
-      tags$p(
-        "Correo válido. ¡Te has suscrito exitosamente!",
-        style = "color: green;"
-      )
-    } else {
-      message("correo no válido: ", correo())
-      tags$p(
-        "Por favor ingresa un correo electrónico válido.",
-        style = "color: red;"
-      )
-    }
-  }) |>
-    bindEvent(input$guardar)
+  # # mensaje ----
+  # output$resultado <- renderUI({
+  #   req(input$guardar)
+  #
+  #   if (validar()) {
+  #     message("correo válido: ", correo())
+  #     tags$p(
+  #       "Correo válido. ¡Te has suscrito exitosamente!",
+  #       style = "color: green;"
+  #     )
+  #   } else {
+  #     message("correo no válido: ", correo())
+  #     tags$p(
+  #       "Por favor ingresa un correo electrónico válido.",
+  #       style = "color: red;"
+  #     )
+  #   }
+  # }) |>
+  #   bindEvent(input$guardar)
 
   # escribir ----
-  db_con <- DBI::dbConnect(
-    RPostgres::Postgres(),
-    dbname = "postgres",
-    host = Sys.getenv("db_host"),
-    port = Sys.getenv("db_port"),
-    user = Sys.getenv("db_user"),
-    password = Sys.getenv("db_pass")
-  )
+  datos <- reactive({
+    tibble(
+      correo = correo(),
+      fecha = now()
+    )
+  })
 
   # guardar en base de datos
   observe({
     req(correo())
     req(input$guardar)
     req(validar() == TRUE)
+    req(nrow(datos()) == 1)
 
-    browser()
+    # browser()
+    message("escribiendo datos…")
+
+    resultado <- dbAppendTable(db_con, "lista_correos_blog", datos())
+
+    if (resultado == 1) {
+      message("datos escritos!")
+      showNotification("Correo guardado en la lista")
+    } else {
+      warning("no se escribieron datos")
+      showNotification("Error al guardar correo en la lista", type = "warning")
+    }
   })
 }
 

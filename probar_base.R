@@ -39,7 +39,7 @@ datos <- tibble(
   fecha = now()
 )
 
-# escrirbir fila nueva
+# escribir fila nueva
 dbAppendTable(db_con, "lista_correos_blog", datos)
 
 
