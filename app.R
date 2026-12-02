@@ -134,13 +134,16 @@ ui <- page_fluid(
 
 server <- function(input, output, session) {
   # validación mínima de input
-  observe(
-    if (nchar(input$correo) < 5 | nchar(input$correo) > 50) {
+  observe({
+    # un valor nulo (cliente manipulado) se trata como vacío en vez de fallar
+    largo_correo <- nchar(input$correo %||% "")
+
+    if (length(largo_correo) != 1 || is.na(largo_correo) || largo_correo < 5 || largo_correo > 50) {
       disable("guardar")
     } else {
       enable("guardar")
     }
-  )
+  })
 
   # modo ----
   # obtiene el parámetro desde la url
@@ -257,7 +260,7 @@ server <- function(input, output, session) {
 
     direccion_valida <- stringr::str_detect(
       correo(),
-      "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+      "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z0-9-]+$"
     )
 
     largo_valido <- nchar(correo()) >= 5 & nchar(correo()) <= 50
@@ -297,7 +300,7 @@ server <- function(input, output, session) {
     req(datos())
     req(nrow(datos()) == 1)
 
-    browser()
+    # browser()
     message("escribiendo datos…")
 
     # escribir

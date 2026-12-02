@@ -12,21 +12,21 @@ db_con <- DBI::dbConnect(
 )
 
 dbListTables(db_con)
-
-# dbRemoveTable(db_con, "lista_correos_blog")
-
-datos <- tibble(
-  correo = "prueba@gmail.com",
-  fecha = now(),
-  accion = "prueba"
-)
-
-# crear tabla
-dbWriteTable(
-  conn = db_con, # conexión a la base
-  name = "lista_correos_blog", # nombre de la tabla a crear
-  datos
-)
+#
+# # dbRemoveTable(db_con, "lista_correos_blog")
+#
+# datos <- tibble(
+#   correo = "prueba@gmail.com",
+#   fecha = now(),
+#   accion = "prueba"
+# )
+#
+# # crear tabla
+# dbWriteTable(
+#   conn = db_con, # conexión a la base
+#   name = "lista_correos_blog", # nombre de la tabla a crear
+#   datos
+# )
 
 # leer tabla
 dbReadTable(
