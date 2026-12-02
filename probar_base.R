@@ -17,7 +17,8 @@ dbListTables(db_con)
 
 datos <- tibble(
   correo = "prueba@gmail.com",
-  fecha = now()
+  fecha = now(),
+  accion = "prueba"
 )
 
 # crear tabla

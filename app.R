@@ -7,11 +7,14 @@
   library(shinycssloaders)
   library(DBI)
   library(RPostgres)
+  library(shinyjs)
+  library(pool)
+  library(lubridate)
 } |>
   suppressPackageStartupMessages()
 
 # conectarse a la base
-db_con <- DBI::dbConnect(
+db_con <- pool::dbPool(
   RPostgres::Postgres(),
   dbname = "postgres",
   host = Sys.getenv("db_host"),
@@ -20,12 +23,16 @@ db_con <- DBI::dbConnect(
   password = Sys.getenv("db_pass")
 )
 
+# cerrar el pool al detener la app
+onStop(function() pool::poolClose(db_con))
+
 
 # interfaz ----
 ui <- page_fluid(
   style = "max-width: 700px; padding: 24px;",
-  title = "Bastián Olea: Buscador",
+  title = "Bastián Olea: Lista de correos",
   lang = "es",
+  useShinyjs(),
 
   # tema
   theme = bs_theme(
@@ -34,8 +41,6 @@ ui <- page_fluid(
     primary = "#6E3A98",
     secondary = "#6E3A98",
     font_scale = 1.1,
-    # base_font = font_google("Atkinson Hyperlegible"),
-    # heading_font = font_google("EB Garamond"),
     base_font = "Atkinson Hyperlegible",
     heading_font = "EB Garamond"
   ),
@@ -48,9 +53,6 @@ ui <- page_fluid(
 
   # estilos
   includeCSS("styles.css"),
-
-  # # iframeResizer: permite que la página padre ajuste el alto del iframe al contenido
-  # tags$script(src = "iframeResizer.contentWindow.min.js"),
 
   # mensaje en caso de desconexión
   disconnectMessage(
@@ -75,7 +77,7 @@ ui <- page_fluid(
   ## input ----
   textInput(
     "correo",
-    NULL,
+    label = NULL,
     value = NULL,
     placeholder = "Correo electrónico",
     width = "100%"
@@ -86,14 +88,33 @@ ui <- page_fluid(
     label = "Suscribirse"
   ),
 
-  helpText("bastianolea@gmail.com"),
+  # enter aprieta el botón
+  tags$script(HTML(
+    "$(document).on('keypress', '#correo', function(e) {
+    if (e.which === 13) {
+      $('#guardar').click();
+    }
+  });"
+  )),
 
-  # salida en html de resultados
-  htmlOutput("resultado") |>
-    withSpinner(proxy.height = "128px", color = "#8F6AC0", type = 7)
+  div(
+    style = "font-size: 80%; margin-top: 24px;",
+    markdown(
+      "Esta página también es una [aplicación Shiny](https://bastianolea.rbind.io/blog/shiny/) desarrollada en R!"
+    )
+  )
 )
 
 server <- function(input, output, session) {
+  # validación mínima de input
+  observe(
+    if (nchar(input$correo) < 5 & nchar(input$correo) > 50) {
+      disable("guardar")
+    } else {
+      enable("guardar")
+    }
+  )
+
   # correo ----
   correo <- reactive({
     req(input$correo)
@@ -107,61 +128,72 @@ server <- function(input, output, session) {
 
   # validar ----
   # validar si es un correo válido
+  # sólo cuando se aprieta el botón
   validar <- reactive({
     req(input$correo)
-    req(nchar(input$correo) > 4)
-
     message("validando correo")
-    stringr::str_detect(correo(), "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")
+
+    direccion_valida <- stringr::str_detect(
+      correo(),
+      "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+    )
+
+    largo_valido <- nchar(correo()) > 5 & nchar(correo()) < 50
+
+    # todas deben pasar
+    all(c(direccion_valida, largo_valido))
   }) |>
     bindEvent(input$guardar)
 
-  # # mensaje ----
-  # output$resultado <- renderUI({
-  #   req(input$guardar)
-  #
-  #   if (validar()) {
-  #     message("correo válido: ", correo())
-  #     tags$p(
-  #       "Correo válido. ¡Te has suscrito exitosamente!",
-  #       style = "color: green;"
-  #     )
-  #   } else {
-  #     message("correo no válido: ", correo())
-  #     tags$p(
-  #       "Por favor ingresa un correo electrónico válido.",
-  #       style = "color: red;"
-  #     )
-  #   }
-  # }) |>
-  #   bindEvent(input$guardar)
+  # mensaje si no es válido
+  observe({
+    if (!validar()) {
+      disable("guardar")
+      showNotification("El correo electrónico no es válido", type = "warning")
+    } else {
+      disable("guardar")
+    }
+  })
 
   # escribir ----
   datos <- reactive({
+    req(validar())
+
     tibble(
       correo = correo(),
-      fecha = now()
+      fecha = now(),
+      # accion = "suscribir"
+      accion = "prueba"
     )
   })
 
   # guardar en base de datos
   observe({
     req(correo())
-    req(input$guardar)
-    req(validar() == TRUE)
+    req(validar())
+    req(datos())
     req(nrow(datos()) == 1)
 
     # browser()
     message("escribiendo datos…")
 
-    resultado <- dbAppendTable(db_con, "lista_correos_blog", datos())
+    resultado <- tryCatch(
+      dbAppendTable(db_con, "lista_correos_blog", datos()),
+      error = function(e) {
+        # se registra el error, no el correo (dato personal)
+        message("error al escribir en la base: ", conditionMessage(e))
+        NA_integer_
+      }
+    )
 
-    if (resultado == 1) {
+    if (isTRUE(resultado == 1)) {
       message("datos escritos!")
       showNotification("Correo guardado en la lista")
+      disable("guardar")
+      updateActionButton(session, "guardar", label = "Listo!")
     } else {
       warning("no se escribieron datos")
-      showNotification("Error al guardar correo en la lista", type = "warning")
+      showNotification("Error al guardar correo en la lista!", type = "warning")
     }
   })
 }
