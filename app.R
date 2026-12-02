@@ -1,17 +1,14 @@
-{
-  library(shiny)
-  library(bslib)
-  library(dplyr)
-  library(stringr)
-  library(shinydisconnect)
-  library(shinycssloaders)
-  library(DBI)
-  library(RPostgres)
-  library(shinyjs)
-  library(pool)
-  library(lubridate)
-} |>
-  suppressPackageStartupMessages()
+library(shiny)
+library(bslib)
+library(dplyr)
+library(stringr)
+library(shinydisconnect)
+library(shinycssloaders)
+library(DBI)
+library(RPostgres)
+library(shinyjs)
+library(pool)
+library(lubridate)
 
 # modo <- "prueba"
 modo <- "suscribir"
@@ -29,8 +26,6 @@ db_con <- pool::dbPool(
 # cerrar el pool al detener la app
 onStop(function() pool::poolClose(db_con))
 
-
-# interfaz ----
 ui <- page_fluid(
   style = "max-width: 700px; padding: 24px;",
   title = "Bastián Olea: Lista de correos",
@@ -49,8 +44,6 @@ ui <- page_fluid(
   ),
 
   # tipografía para html, instalada con gfonts::setup_font()
-  # gfonts::setup_font("eb-garamond", "fonts")
-  # gfonts::setup_font("atkinson-hyperlegible", "fonts")
   tags$link(rel = "stylesheet", href = "fonts/css/atkinson-hyperlegible.css"),
   tags$link(rel = "stylesheet", href = "fonts/css/eb-garamond.css"),
 
@@ -72,41 +65,38 @@ ui <- page_fluid(
 
   div(
     style = "margin-bottom: 32px;",
-    HTML(
-      "Ingresa tu correo electrónico para recibir correos mensuales sobre R y el contenido de mi <a href='https://bastianolea.rbind.io/blog/' target='_blank'>blog de análisis de datos con R.</a>"
+    markdown(
+      "Ingresa tu correo electrónico para recibir correos mensuales sobre R y el contenido de mi [blog de análisis de datos con R](https://bastianolea.rbind.io/blog/)"
     )
   ),
 
   ## input ----
-  # correo y captcha (suma simple, generada en el servidor) en una misma fila
-  div(
-    style = "display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px;",
-    div(
-      style = "flex: 1 1 250px;",
-      textInput(
-        "correo",
-        label = NULL,
-        value = NULL,
-        placeholder = "Correo electrónico",
-        width = "100%"
-      )
+  layout_columns(
+    col_widths = breakpoints(sm = c(12, 12), md = c(8, 4)),
+    fill = FALSE,
+
+    # correo
+    textInput(
+      "correo",
+      label = "Correo electrónico",
+      placeholder = "nombre@ejemplo.com",
+      width = "100%"
     ),
-    div(
-      style = "display: flex; align-items: baseline; gap: 8px;",
-      div(
-        style = "white-space: nowrap; font-size: 110%;",
+
+    # captcha
+    textInput(
+      "captcha",
+      label = tagList(
+        "Verificación: ",
         textOutput("captcha_pregunta", inline = TRUE)
       ),
-      textInput(
-        "captcha",
-        label = NULL,
-        placeholder = "Resultado",
-        width = "110px"
-      )
+      placeholder = "Resultado",
+      width = "100%"
     )
   ),
 
-  # honeypot: campo oculto para humanos, que los bots suelen rellenar
+  # honeypot
+  # campo oculto para humanos, que los bots suelen rellenar
   div(
     style = "position: absolute; left: -9999px; height: 0; overflow: hidden;",
     `aria-hidden` = "true",
@@ -123,7 +113,8 @@ ui <- page_fluid(
 
   actionButton(
     "guardar",
-    label = "Suscribirse"
+    label = "Suscribirse",
+    class = "btn-primary"
   ),
 
   # enter aprieta el botón
