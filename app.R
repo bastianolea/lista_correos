@@ -11,7 +11,7 @@ library(pool)
 library(lubridate)
 
 # modo <- "prueba"
-modo <- "suscribir"
+# modo <- "suscribir"
 
 # conectarse a la base
 db_con <- pool::dbPool(
@@ -65,9 +65,7 @@ ui <- page_fluid(
 
   div(
     style = "margin-bottom: 32px;",
-    markdown(
-      "Ingresa tu correo electrónico para recibir correos mensuales sobre R y el contenido de mi [blog de análisis de datos con R](https://bastianolea.rbind.io/blog/)"
-    )
+    htmlOutput("texto")
   ),
 
   ## input ----
@@ -96,7 +94,6 @@ ui <- page_fluid(
   ),
 
   # honeypot
-  # campo oculto para humanos, que los bots suelen rellenar
   div(
     style = "position: absolute; left: -9999px; height: 0; overflow: hidden;",
     `aria-hidden` = "true",
@@ -111,6 +108,7 @@ ui <- page_fluid(
     )
   ),
 
+  # puede ser "suscribirse" o "desuscribirse" dependiendo del modo
   actionButton(
     "guardar",
     label = "Suscribirse",
@@ -144,7 +142,59 @@ server <- function(input, output, session) {
     }
   )
 
+  # modo ----
+  # obtiene el parámetro desde la url
+  parametros <- reactive({
+    parseQueryString(session$clientData$url_search)
+  })
+  # ?modo=desuscribir
+
+  # por defecto la app corre en modo "suscribir"
+  # si se pone el parámetro "desuscribir", cambia el texto de la app y el botón,
+  # y el registro en la base de datos indica la desuscripción
+  modo <- reactive({
+    parametro <- parametros()$modo
+
+    if (is.null(parametro) || parametro == "") {
+      modo <- "suscribir"
+    } else if (parametro == "prueba") {
+      modo <- "prueba"
+    } else if (parametro == "desuscribir") {
+      modo <- "desuscribir"
+    } else {
+      modo <- "suscribir"
+    }
+    message("modo: ", modo)
+    return(modo)
+  })
+
+  # cambiar el botón para desuscribir
+  observe({
+    if (modo() == "desuscribir") {
+      updateActionButton(
+        session,
+        "guardar",
+        label = "Desuscribirse",
+        icon = icon("square-xmark", lib = "font-awesome")
+      )
+    }
+  })
+
+  # texto de la app dependiendo de si se quiere desuscribir o suscribir (normal)
+  output$texto <- renderUI({
+    if (modo() == "desuscribir") {
+      markdown(
+        "Ingresa tu correo para **dejar de recibir correos electrónicos** de la lista. Puedes volver a suscribirte cuando quieras!"
+      )
+    } else {
+      markdown(
+        "Ingresa tu correo electrónico para recibir correos mensuales sobre R y el contenido de mi [blog de análisis de datos con R](https://bastianolea.rbind.io/blog/)."
+      )
+    }
+  })
+
   # captcha ----
+  # suma aleatoria para probar bots
   nueva_suma <- function() sample(1:9, 2)
   suma <- reactiveVal(nueva_suma())
 
@@ -166,6 +216,7 @@ server <- function(input, output, session) {
   }) |>
     bindEvent(input$guardar)
 
+  # revisar si erró en el captcha o si se activó el honeypot
   observe({
     req(validar())
 
@@ -186,6 +237,7 @@ server <- function(input, output, session) {
   })
 
   # correo ----
+  # limpiar input de correo
   correo <- reactive({
     req(input$correo)
     message("limpiando correo")
@@ -226,14 +278,15 @@ server <- function(input, output, session) {
   })
 
   # escribir ----
+  # generar datos de registro
   datos <- reactive({
     req(validar())
     req(verificacion() == "ok")
 
     tibble(
       correo = correo(),
-      fecha = now(),
-      accion = modo
+      fecha = now(), # fecha y hora reales
+      accion = modo() # depende del parámetro de url, pero por defecto es "suscribir"
     )
   })
 
@@ -244,9 +297,10 @@ server <- function(input, output, session) {
     req(datos())
     req(nrow(datos()) == 1)
 
-    # browser()
+    browser()
     message("escribiendo datos…")
 
+    # escribir
     resultado <- tryCatch(
       dbAppendTable(db_con, "lista_correos_blog", datos()),
       error = function(e) {
@@ -256,11 +310,19 @@ server <- function(input, output, session) {
       }
     )
 
+    # si se confirmó la escritura en la base
     if (isTRUE(resultado == 1)) {
       message("datos escritos!")
-      showNotification("Correo guardado en la lista")
-      disable("guardar")
-      updateActionButton(session, "guardar", label = "Listo!")
+      # mensaje dependiendo de si se suscribe o desuscribe
+      if (modo() == "desuscribir") {
+        showNotification("Correo eliminado de la lista")
+        disable("guardar")
+        updateActionButton(session, "guardar", label = "Chaito!")
+      } else {
+        showNotification("Correo guardado en la lista")
+        disable("guardar")
+        updateActionButton(session, "guardar", label = "Listo!")
+      }
     } else {
       warning("no se escribieron datos")
       showNotification("Error al guardar correo en la lista!", type = "warning")

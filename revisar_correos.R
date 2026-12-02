@@ -1,6 +1,7 @@
 library(DBI)
 library(dplyr)
 
+# conectar
 db_con <- DBI::dbConnect(
   RPostgres::Postgres(),
   dbname = "postgres",
@@ -11,10 +12,19 @@ db_con <- DBI::dbConnect(
 )
 
 # leer tabla
-correos <- dbReadTable(
-  db_con,
-  "lista_correos_blog"
-) |>
+registros <- dbReadTable(db_con, "lista_correos_blog") |>
+  tibble() |>
+  arrange(desc(fecha)) # nuevos arriba
+
+registros
+
+# dejar solamente correos que no se han desuscrito
+correos <- registros |>
+  filter(accion != "prueba") |>
+  # última decisión
+  group_by(correo) |>
+  slice_max(fecha) |>
+  # dejar sólo suscritos
   filter(accion == "suscribir")
 
-correos
+message("direcciones de correo suscritas: ", nrow(correos))
