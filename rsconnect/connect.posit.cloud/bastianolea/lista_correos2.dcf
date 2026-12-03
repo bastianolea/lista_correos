@@ -1,0 +1,13 @@
+name: lista_correos2
+title: lista_correos
+username: bastianolea
+account: bastianolea
+server: connect.posit.cloud
+hostUrl: https://api.connect.posit.cloud/v1
+appId: 01a23c70-fdab-5701-21a3-c92c568375ed
+appGuid:
+bundleId:
+url: https://connect.posit.cloud/bastianolea/content/01a23c70-fdab-5701-21a3-c92c568375ed
+version: 1
+asMultiple: FALSE
+asStatic: FALSE
