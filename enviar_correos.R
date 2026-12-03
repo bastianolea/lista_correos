@@ -9,8 +9,7 @@ email |>
     from = "bastianolea@gmail.com",
     to = "bastianolea@gmail.com",
     bcc = correos$correo,
-    subject = "Prueba de correos `blastula` 3",
-    # credentials = creds_file(file = "credenciales")
+    subject = "Prueba de correos `blastula` 5",
     credentials = creds_envvar(
       user = "bastianolea@gmail.com",
       pass_envvar = "smtp_pass",

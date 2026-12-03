@@ -1,0 +1,50 @@
+introduccion:
+  - "**Hola!** Este es el primer correo de esta nueva lista de correos [hecha 100% en R](https://bastianolea.rbind.io/blog/lista_correos/). Espero poder hacerles llegar 
+  noticias interesantes sobre R y novedades del ecosistema de este lenguaje."
+
+noticias:
+  - titulo: "Lanzamiento de `commons`"
+    descripcion: "[Paquete de R](https://posit-dev.github.io/commons/r/) para construir **agentes confiables de IA para análisis de datos**. Los agentes buscan primero en un conjunto de código confiable y, cuando una respuesta usa ese código, la marcan como verificada. La idea central de `commons` es mejorar las respuestas de la IA dándole acceso y documentación adecuados para ejecutar código validado por humanos. Está construido sobre [ellmer](https://ellmer.tidyverse.org/) y [shinychat](https://posit-dev.github.io/shinychat/r/)."
+    url: https://opensource.posit.co/blog/2026-09-15_commons-0-1-0/
+  - titulo: "Actualización de Shiny 1.15"
+    descripcion: "[Shiny,](https://bastianolea.rbind.io/blog/shiny/) el paquete de R para construir aplicaciones web interactivas, se actualiza agregando una nueva función para actualizar las aplicaciones automáticamente con cada cambio mientras desarrollas. Usa `devmode(TRUE)` o `options(shiny.autoreload = TRUE)`." 
+    url: https://opensource.posit.co/blog/2026-11-23_shiny-r-1-15/
+  - titulo: "Lanzamiento de `shinyreact`"
+    descripcion: "[El nuevo paquete `shinyreact`](https://opensource.posit.co/blog/2026-09-30_introducing-shinyreact/) permite usar componentes [React](https://react.dev/) (todo el ecosistema [npm](https://www.npmjs.com/)) con la computación reactiva de [Shiny](https://shiny.posit.co/) en el servidor, y trae _skills_ para agentes de IA que ayudan a construir o convertir apps."
+    url: https://opensource.posit.co/blog/2026-09-30_introducing-shinyreact/
+  - titulo: "`data-dict`"
+    descripcion: "Es una herramienta de línea de comandos para documentar conjuntos de datos. Está diseñado para que lo usen agentes de IA. `data-dict draft` perfila los datos y genera un borrador, `data-dict validate-data` comprueba que los datos cumplan el diccionario, y `data-dict render` produce una página HTML autocontenida."
+    url: https://data-dict.tidyverse.org/quickstart.html
+  - titulo: "Reunión del grupo de usuarios/as de R de Santiago, Chile"
+    descripcion: "Tuvimos nuestra quinta reunión, donde conversamos sobre nuestras experiencias y trayectorias con el lenguaje. Salieron temas sobre la inteligencia artificial, como las situaciones en que la usamos y las que no, las consecuencias de depender demasiado en ella, su utilidad y limitaciones."
+    url: https://santiagorusers.github.io
+    
+publicaciones:
+  - titulo: "Entornos reproducibles para análisis de datos con `renv`"
+    descripcion: "Mejora la reproducibilidad de tus análisis fijando las versiones de los paquetes que usas.
+    En este tutorial veremos cómo usar el paquete `renv` para hacer más portátiles y estables nuestros proyectos de R."
+    imagen: https://bastianolea.rbind.io/blog/renv/renv_featured.png
+    url: https://bastianolea.rbind.io/blog/renv/
+  - titulo: "`poblador`: datos de población de Chile"
+    descripcion: "**Nuevo paquete de R** con datos oficiales de población de Chile y funciones para agregarlos fácilmente a tablas de comunas o regiones."
+    imagen: https://bastianolea.rbind.io/blog/poblador/hex-featured.png
+    url: https://bastianolea.rbind.io/blog/poblador/
+  - titulo: "Ordenar las regiones de Chile de norte a sur en R"
+    descripcion: "La franja larga y angosta que es Chile tiene el beneficio de que sus regiones se ubican casi perfectamente una sobre la otra, de norte a sur. En este tutorial verás dos formas de ordenar las regiones del país: una con `dplyr`, y otra más fácil [con el paquete `territorial`.](https://bastianolea.github.io/territorial/)"
+    imagen: https://bastianolea.rbind.io/blog/ordenar_regiones/featured.png
+    url: https://bastianolea.rbind.io/blog/ordenar_regiones/
+  - titulo: "Crea un chatbot de inteligencia artificial con R"
+    descripcion: "Este tutorial encuentras todo lo necesario para desarrollar tu propio chatbot con R, basándonos en una aplicación Shiny y en modelos de inteligencia artificial. El objetivo es crear un chat interactivo y mejorarlo con la capacidad de consultar datos, realizar cálculos y otras funcionalidades propias de R, y además aumentar su conocimiento y la precisión de sus respuestas al permitirle consultar documentos y textos para responder (RAG)."
+    imagen: https://bastianolea.rbind.io/blog/shinychat/chatbot_r_featured.png
+    url: https://bastianolea.rbind.io/blog/shinychat/#darle-conocimientos-especializados-al-chatbot
+
+novedades:
+  - titulo: "**Hackatón** RSE 2027"
+    descripcion: "Hackatón para conocer el trabajo de los ingenieros de software de investigación (RSE, por sus siglas en inglés), es decir, quienes desarrollan y mantienen el software que se usa en la investigación científica. Son mini-proyectos en grupo, dirigidos a estudiantes de postgrado, investigadores postdoctorales y personal técnico, con formación en ciencias, humanidades o ingeniería. [Las postulaciones cierran el viernes 4 de diciembre!](https://forms.gle/SjrnR4qqJLZsvU1P8)"
+    url: https://charlas-rse-espanol.github.io/hackathon2027santiago/
+  - titulo: "**useR!2027** en Santiago de Chile"
+    descripcion: "[useR!](https://user2027.r-project.org/) es la **conferencia anual de la comunidad de R**, y en 2027 llega por primera vez a Sudamérica, a Santiago de Chile, y coincide con la **décima edición de [LatinR](https://latinr.org/)**. _Fechas clave:_ el **llamado a propuestas** abre el 15 de diciembre de 2026 y cierra el 30 de enero de 2027, y el **registro** abre el 15 de marzo."
+    url: https://user2027.r-project.org/
+
+cierre:
+  - "Gracias por leer ahsta aquí! Recuerda que siempre puedes [contactarme con cualquier duda de R](https://bastianolea.rbind.io/contacto/). Saludos!"

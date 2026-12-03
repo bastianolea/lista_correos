@@ -136,3 +136,22 @@ aplicar_estilo <- function(
     HTML()
   correo
 }
+
+# los artículos de relleno (que solo igualan el ancho de las columnas) no
+# deben verse: se les quita el fondo y el borde redondeado del cuadro
+ocultar_relleno <- function(correo) {
+  quitar_fondo <- function(html) {
+    html |>
+      str_replace_all(
+        '(?s)<td class="article"[^>]*>(?:(?!</td>).)*?relleno-articulo(?:(?!</td>).)*?</td>',
+        \(celda) str_replace_all(celda, "background-color:[^;\"]*;", "background-color:transparent;")
+      )
+  }
+
+  correo$html_str <- quitar_fondo(correo$html_str)
+  correo$html_html <- correo$html_html |>
+    as.character() |>
+    quitar_fondo() |>
+    HTML()
+  correo
+}
