@@ -1,3 +1,6 @@
+meta:
+  - fecha: 2026-12-03
+
 introduccion:
   - "**Hola!** Este es el primer correo de esta nueva lista de correos [hecha 100% en R](https://bastianolea.rbind.io/blog/lista_correos/). Espero poder hacerles llegar 
   noticias interesantes sobre R y novedades del ecosistema de este lenguaje."

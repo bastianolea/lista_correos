@@ -4,12 +4,15 @@ source("redactar_correo.R")
 
 source("correos_suscritos.R")
 
+Sys.setlocale("LC_TIME", "es_ES.UTF-8")
+asunto <- glue("Noticias y novedades de R: {format(fecha, '%B')}")
+
 email |>
   smtp_send(
     from = "bastianolea@gmail.com",
     to = "bastianolea@gmail.com",
     bcc = correos$correo,
-    subject = "Prueba de correos `blastula` 5",
+    subject = asunto,
     credentials = creds_envvar(
       user = "bastianolea@gmail.com",
       pass_envvar = "smtp_pass",

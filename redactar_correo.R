@@ -26,11 +26,15 @@ tipografia_titulos <- glue(
 
 # generar artículos ----
 # a partir de datos YAML en carpeta `datos`
-posts_blog <- yaml::read_yaml("contenido/2026-12-03.yml")
+contenido <- yaml::read_yaml("contenido/2026-12-03.yml")
+
+fecha <- contenido |>
+  purrr::pluck("meta", 1, "fecha") |>
+  lubridate::ymd()
 
 # noticias
 noticias_blog <- map(
-  posts_blog$noticias,
+  contenido$noticias,
   \(post) {
     article(
       title = h3(
@@ -55,7 +59,7 @@ noticias_blog <- map(
 
 # publicaciones
 publicaciones_blog <- map(
-  posts_blog$publicaciones,
+  contenido$publicaciones,
   \(post) {
     article(
       image = post$imagen,
@@ -80,7 +84,7 @@ publicaciones_blog <- map(
 
 # novedades
 novedades_blog <- map(
-  posts_blog$novedades,
+  contenido$novedades,
   \(post) {
     article(
       title = h3(
@@ -118,13 +122,13 @@ articulo_relleno <- function() {
 crear_filas_articulos <- function(lista_articulos, columnas_por_fila = 3) {
   grupos <- ceiling(seq_along(lista_articulos) / columnas_por_fila)
   hay_varias_filas <- max(grupos) > 1
-  
+
   lista_articulos |>
     split(grupos) |>
     unname() |>
     map(\(grupo_articulos) {
       faltantes <- columnas_por_fila - length(grupo_articulos)
-      
+
       if (hay_varias_filas && faltantes > 0) {
         grupo_articulos <- c(grupo_articulos, rerun_relleno(faltantes))
       }
@@ -142,75 +146,78 @@ filas_novedades <- crear_filas_articulos(novedades_blog)
 
 # generar email ----
 email <- compose_email(
-  body = do.call(blocks, c(
-    list(
-    block_title(
-      h1(
-        "Noticias y tutoriales sobre R",
-        style = tipografia_titulos
-      )
-    ),
-    # bajada del correo
-    block_text(
-      md(posts_blog$introduccion)
-    ),
-    # noticias de R
-    block_title(
-      h2("Noticias", style = tipografia_titulos)
-    ),
-    block_text(
-      p(
-        style = tipografia,
-        "Aquí hay algunas noticias recientes sobre R que podrían interesarte:"
-      )
-    )
-    ),
-    filas_noticias,
-    list(
-    # publicaciones mías
-    block_title(
-      h2("Tutoriales", style = tipografia_titulos)
-    ),
-    block_text(
-      p(
-        style = tipografia,
-        "Estos son algunos de los posts más recientes del",
-        tags$a(
-          href = 'https://bastianolea.rbind.io/blog/',
-          style = glue('color: {color$secundario};'),
-          "blog de análisis y visualización de datos con R"
+  body = do.call(
+    blocks,
+    c(
+      list(
+        block_title(
+          h1(
+            "Noticias y tutoriales sobre R",
+            style = tipografia_titulos
+          )
         ),
-        "de",
-        tags$a(
-          href = 'https://bastimapache.cl',
-          style = glue('color: {color$secundario};'),
-          "Bastián Olea Herrera,"
+        # bajada del correo
+        block_text(
+          md(contenido$introduccion)
         ),
-        "sociólogx y analista de datos."
+        # noticias de R
+        block_title(
+          h2("Noticias", style = tipografia_titulos)
+        ),
+        block_text(
+          p(
+            style = tipografia,
+            "Aquí hay algunas noticias recientes sobre R que podrían interesarte:"
+          )
+        )
+      ),
+      filas_noticias,
+      list(
+        # publicaciones mías
+        block_title(
+          h2("Tutoriales", style = tipografia_titulos)
+        ),
+        block_text(
+          p(
+            style = tipografia,
+            "Estos son algunos de los posts más recientes del",
+            tags$a(
+              href = 'https://bastianolea.rbind.io/blog/',
+              style = glue('color: {color$secundario};'),
+              "blog de análisis y visualización de datos con R"
+            ),
+            "de",
+            tags$a(
+              href = 'https://bastimapache.cl',
+              style = glue('color: {color$secundario};'),
+              "Bastián Olea Herrera,"
+            ),
+            "sociólogx y analista de datos."
+          )
+        )
+      ),
+      filas_publicaciones,
+      list(
+        # novedades
+        block_title(
+          h2("Novedades", style = tipografia_titulos)
+        ),
+        block_text(
+          p(
+            style = tipografia,
+            "Comparto cosas interesantes sobre R, como eventos, artículos, y más:"
+          )
+        )
+      ),
+      filas_novedades,
+      list(
+        # cierre
+        block_text(
+          md(contenido$cierre)
+        )
       )
     )
-    ),
-    filas_publicaciones,
-    list(
-    # novedades
-    block_title(
-      h2("Novedades", style = tipografia_titulos)
-    ),
-    block_text(
-      p(
-        style = tipografia,
-        "Comparto cosas interesantes sobre R, como eventos, artículos, y más:"
-      )
-    )
-    ),
-    filas_novedades,
-    list(
-    # cierre
-    block_text(
-      md(posts_blog$cierre)
-    )
-    )
-  )),
+  ),
   # final
   footer = blocks(
     block_text(
