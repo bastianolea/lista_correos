@@ -1,6 +1,8 @@
 
 # Lista de correos hecha con R
 
+[Más información aquí en mi blog.](https://bastianolea.rbind.io/blog/lista_correos)
+
 Esta es una [aplicación web](https://bastianolea-lista-correos.share.connect.posit.cloud/) hecha con R y [Shiny](https://bastianolea.rbind.io/blog/shiny/) que permite suscribir correos a una base de datos, la cual es usada para enviar correos masivos.
 
 [Enlace a la app para suscribir o desuscribir direcciones de correo](https://bastianolea-lista-correos.share.connect.posit.cloud/)
