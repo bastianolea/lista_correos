@@ -235,6 +235,7 @@ email <- email |>
   aplicar_fondo() |>
   aplicar_espaciado() |>
   aplicar_cuadros() |>
+  quitar_espaciadores() |>
   aplicar_estilo() |>
   ocultar_relleno()
 

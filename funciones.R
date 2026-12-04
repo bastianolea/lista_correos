@@ -199,3 +199,27 @@ crear_filas_articulos <- function(lista_articulos, columnas_por_fila = 3) {
 rerun_relleno <- function(cantidad) {
   map(seq_len(cantidad), \(i) articulo_relleno())
 }
+
+# blastula separa las columnas con un png transparente de 12x12 incrustado
+# (cid o data URI); Mail de Apple lo muestra como "Archivo adjunto". Se reemplaza
+# por una celda vacía con el mismo ancho
+quitar_espaciadores <- function(correo) {
+  quitar <- function(html) {
+    html |>
+      str_replace_all(
+        '<td width="1"[^>]*>\\s*<img src="(?:cid:|data:image/png;base64,)[^"]*"[^>]*?/?>\\s*</td>',
+        '<td width="12" style="width:12px;min-width:12px;font-size:0;line-height:0;">&nbsp;</td>'
+      )
+  }
+
+  correo$html_str <- quitar(correo$html_str)
+  # descarta imágenes incrustadas que ya no se usan, para que no se adjunten
+  correo$images <- correo$images[
+    map_lgl(names(correo$images), \(n) str_detect(correo$html_str, fixed(n)))
+  ]
+  correo$html_html <- correo$html_html |>
+    as.character() |>
+    quitar() |>
+    HTML()
+  correo
+}
