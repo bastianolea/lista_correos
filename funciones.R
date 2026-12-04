@@ -110,7 +110,11 @@ aplicar_estilo <- function(
     con_style <- str_detect(etiqueta, 'style="')
     if_else(
       con_style,
-      str_replace(etiqueta, 'style="([^"]*?);?\\s*"', glue('style="\\1; color:{color_nuevo};"')),
+      str_replace(
+        etiqueta,
+        'style="([^"]*?);?\\s*"',
+        glue('style="\\1; color:{color_nuevo};"')
+      ),
       str_replace(etiqueta, ">$", glue(' style="color:{color_nuevo};">'))
     )
   }
@@ -144,7 +148,13 @@ ocultar_relleno <- function(correo) {
     html |>
       str_replace_all(
         '(?s)<td class="article"[^>]*>(?:(?!</td>).)*?relleno-articulo(?:(?!</td>).)*?</td>',
-        \(celda) str_replace_all(celda, "background-color:[^;\"]*;", "background-color:transparent;")
+        \(celda) {
+          str_replace_all(
+            celda,
+            "background-color:[^;\"]*;",
+            "background-color:transparent;"
+          )
+        }
       )
   }
 
@@ -154,4 +164,38 @@ ocultar_relleno <- function(correo) {
     quitar_fondo() |>
     HTML()
   correo
+}
+
+
+# block_articles() admite máximo 3 artículos, todos en una sola fila,
+# por lo que se crea un bloque por cada grupo de 3
+# las filas incompletas se rellenan con artículos vacíos (marcados con
+# `relleno-articulo`, para luego volverlos transparentes) y así todas las
+# columnas tienen el mismo ancho; una sección de una sola fila no se rellena
+articulo_relleno <- function() {
+  article(
+    title = "",
+    content = div(class = "relleno-articulo", HTML("&nbsp;"))
+  )
+}
+
+crear_filas_articulos <- function(lista_articulos, columnas_por_fila = 3) {
+  grupos <- ceiling(seq_along(lista_articulos) / columnas_por_fila)
+  hay_varias_filas <- max(grupos) > 1
+
+  lista_articulos |>
+    split(grupos) |>
+    unname() |>
+    map(\(grupo_articulos) {
+      faltantes <- columnas_por_fila - length(grupo_articulos)
+
+      if (hay_varias_filas && faltantes > 0) {
+        grupo_articulos <- c(grupo_articulos, rerun_relleno(faltantes))
+      }
+      do.call(block_articles, grupo_articulos)
+    })
+}
+
+rerun_relleno <- function(cantidad) {
+  map(seq_len(cantidad), \(i) articulo_relleno())
 }

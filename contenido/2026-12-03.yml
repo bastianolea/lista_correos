@@ -15,14 +15,12 @@ noticias:
   - titulo: "Lanzamiento de `shinyreact`"
     descripcion: "[El nuevo paquete `shinyreact`](https://opensource.posit.co/blog/2026-09-30_introducing-shinyreact/) permite usar componentes [React](https://react.dev/) (todo el ecosistema [npm](https://www.npmjs.com/)) con la computación reactiva de [Shiny](https://shiny.posit.co/) en el servidor, y trae _skills_ para agentes de IA que ayudan a construir o convertir apps."
     url: https://opensource.posit.co/blog/2026-09-30_introducing-shinyreact/
-  - titulo: "`data-dict`"
-    descripcion: "Es una herramienta de línea de comandos para documentar conjuntos de datos. Está diseñado para que lo usen agentes de IA. `data-dict draft` perfila los datos y genera un borrador, `data-dict validate-data` comprueba que los datos cumplan el diccionario, y `data-dict render` produce una página HTML autocontenida."
-    url: https://data-dict.tidyverse.org/quickstart.html
-  - titulo: "Reunión del grupo de usuarios/as de R de Santiago, Chile"
-    descripcion: "Tuvimos nuestra quinta reunión, donde conversamos sobre nuestras experiencias y trayectorias con el lenguaje. Salieron temas sobre la inteligencia artificial, como las situaciones en que la usamos y las que no, las consecuencias de depender demasiado en ella, su utilidad y limitaciones."
-    url: https://santiagorusers.github.io
     
 publicaciones:
+  - titulo: "Jev, una inteligencia artificial que responde con probabilidades, clasificaciones y nivel de confianza"
+    descripcion: "Jev es un modelo de IA no generativa que responde con probabilidades en vez de con lenguaje. Esto lo vuelve increíblemente útil (y rápido y económico!) para usarlo con R en tareas de evaluación y clasificación de datos."
+    imagen: https://bastianolea.rbind.io/blog/ia_jev/jev_featured.png
+    url: https://bastianolea.rbind.io/blog/ia_jev/
   - titulo: "Entornos reproducibles para análisis de datos con `renv`"
     descripcion: "Mejora la reproducibilidad de tus análisis fijando las versiones de los paquetes que usas.
     En este tutorial veremos cómo usar el paquete `renv` para hacer más portátiles y estables nuestros proyectos de R."
@@ -33,21 +31,28 @@ publicaciones:
     imagen: https://bastianolea.rbind.io/blog/poblador/hex-featured.png
     url: https://bastianolea.rbind.io/blog/poblador/
   - titulo: "Ordenar las regiones de Chile de norte a sur en R"
-    descripcion: "La franja larga y angosta que es Chile tiene el beneficio de que sus regiones se ubican casi perfectamente una sobre la otra, de norte a sur. En este tutorial verás dos formas de ordenar las regiones del país: una con `dplyr`, y otra más fácil [con el paquete `territorial`.](https://bastianolea.github.io/territorial/)"
+    descripcion: "En este tutorial verás dos formas de ordenar las regiones de Chile: una con `dplyr`, y otra más fácil [con el paquete `territorial`.](https://bastianolea.github.io/territorial/)"
     imagen: https://bastianolea.rbind.io/blog/ordenar_regiones/featured.png
     url: https://bastianolea.rbind.io/blog/ordenar_regiones/
   - titulo: "Crea un chatbot de inteligencia artificial con R"
     descripcion: "Este tutorial encuentras todo lo necesario para desarrollar tu propio chatbot con R, basándonos en una aplicación Shiny y en modelos de inteligencia artificial. El objetivo es crear un chat interactivo y mejorarlo con la capacidad de consultar datos, realizar cálculos y otras funcionalidades propias de R, y además aumentar su conocimiento y la precisión de sus respuestas al permitirle consultar documentos y textos para responder (RAG)."
     imagen: https://bastianolea.rbind.io/blog/shinychat/chatbot_r_featured.png
     url: https://bastianolea.rbind.io/blog/shinychat/#darle-conocimientos-especializados-al-chatbot
+  - titulo: "Extracción de datos estructurados desde texto usando IA"
+    descripcion: "En este tutorial usamos IA en R para transformar textos de cualquier tipo en datos estructurados, convirtiendo entrevistas, reseñas, opiniones, correos, noticias y más en bases de datos!"
+    imagen: https://bastianolea.rbind.io/blog/datos_estructurados_llm/structured_data_featured.png
+    url: https://bastianolea.rbind.io/blog/datos_estructurados_llm/
 
 novedades:
-  - titulo: "**Hackatón** RSE 2027"
+  - titulo: "Hackatón RSE 2027"
     descripcion: "Hackatón para conocer el trabajo de los ingenieros de software de investigación (RSE, por sus siglas en inglés), es decir, quienes desarrollan y mantienen el software que se usa en la investigación científica. Son mini-proyectos en grupo, dirigidos a estudiantes de postgrado, investigadores postdoctorales y personal técnico, con formación en ciencias, humanidades o ingeniería. [Las postulaciones cierran el viernes 4 de diciembre!](https://forms.gle/SjrnR4qqJLZsvU1P8)"
     url: https://charlas-rse-espanol.github.io/hackathon2027santiago/
-  - titulo: "**useR!2027** en Santiago de Chile"
-    descripcion: "[useR!](https://user2027.r-project.org/) es la **conferencia anual de la comunidad de R**, y en 2027 llega por primera vez a Sudamérica, a Santiago de Chile, y coincide con la **décima edición de [LatinR](https://latinr.org/)**. _Fechas clave:_ el **llamado a propuestas** abre el 15 de diciembre de 2026 y cierra el 30 de enero de 2027, y el **registro** abre el 15 de marzo."
+  - titulo: "Reunión del grupo de usuarios/as de R de Santiago, Chile"
+    descripcion: "Tuvimos nuestra quinta reunión, donde conversamos sobre nuestras experiencias y trayectorias con el lenguaje. Salieron temas sobre la inteligencia artificial, como las situaciones en que la usamos y las que no, las consecuencias de depender demasiado en ella, su utilidad y limitaciones."
+    url: https://santiagorusers.github.io
+  - titulo: "useR!2027 en Santiago de Chile"
+    descripcion: "[useR!](https://user2027.r-project.org/) es la **conferencia anual de la comunidad de R**, y en 2027 llega por primera vez a Sudamérica, a Santiago de Chile, y coincide con la **décima edición de [LatinR](https://latinr.org/)**. El llamado a propuestas abre el 15 de diciembre de 2026, y el registro abre el 15 de marzo."
     url: https://user2027.r-project.org/
 
 cierre:
-  - "Gracias por leer ahsta aquí! Recuerda que siempre puedes [contactarme con cualquier duda de R](https://bastianolea.rbind.io/contacto/). Saludos!"
+  - "Gracias por leer hasta aquí! Recuerda que siempre puedes [contactarme con cualquier duda de R](https://bastianolea.rbind.io/contacto/). Saludos!"

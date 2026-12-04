@@ -1,0 +1,7 @@
+- titulo: "`data-dict`"
+    descripcion: "Es una herramienta de línea de comandos para documentar conjuntos de datos. Está diseñado para que lo usen agentes de IA. `data-dict draft` perfila los datos y genera un borrador, `data-dict validate-data` comprueba que los datos cumplan el diccionario, y `data-dict render` produce una página HTML autocontenida."
+    url: https://data-dict.tidyverse.org/quickstart.html
+    
+    Visualizar datos comunales y regionales en mapas con R
+    https://bastianolea.rbind.io/blog/tutorial_mapa_chile/
+    https://bastianolea.rbind.io/blog/tutorial_mapa_chile/featured.jpg
