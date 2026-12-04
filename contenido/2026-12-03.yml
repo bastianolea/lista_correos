@@ -37,7 +37,7 @@ publicaciones:
   - titulo: "Crea un chatbot de inteligencia artificial con R"
     descripcion: "Este tutorial encuentras todo lo necesario para desarrollar tu propio chatbot con R, basándonos en una aplicación Shiny y en modelos de inteligencia artificial. El objetivo es crear un chat interactivo y mejorarlo con la capacidad de consultar datos, realizar cálculos y otras funcionalidades propias de R, y además aumentar su conocimiento y la precisión de sus respuestas al permitirle consultar documentos y textos para responder (RAG)."
     imagen: https://bastianolea.rbind.io/blog/shinychat/chatbot_r_featured.png
-    url: https://bastianolea.rbind.io/blog/shinychat/#darle-conocimientos-especializados-al-chatbot
+    url: https://bastianolea.rbind.io/blog/shinychat/
   - titulo: "Extracción de datos estructurados desde texto usando IA"
     descripcion: "En este tutorial usamos IA en R para transformar textos de cualquier tipo en datos estructurados, convirtiendo entrevistas, reseñas, opiniones, correos, noticias y más en bases de datos!"
     imagen: https://bastianolea.rbind.io/blog/datos_estructurados_llm/structured_data_featured.png
