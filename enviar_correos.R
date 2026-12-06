@@ -1,5 +1,5 @@
 # cambiar para enviar correos
-prueba <- FALSE
+prueba <- TRUE
 
 if (prueba) {
   lista_correos <- "bastianolea@gmail.com"
@@ -13,18 +13,26 @@ library(blastula)
 source("redactar_correo.R")
 
 Sys.setlocale("LC_TIME", "es_ES.UTF-8")
-# asunto <- glue("Noticias y novedades de R: {format(fecha, '%B')}")
-asunto <- glue("Noticias y novedades de R: noviembre")
+asunto <- glue("Noticias y novedades de R: {format(fecha, '%B')}")
 
-email |>
-  smtp_send(
-    from = "bastianolea@gmail.com",
-    to = "bastianolea@gmail.com",
-    bcc = lista_correos,
-    subject = asunto,
-    credentials = creds_envvar(
-      user = "bastianolea@gmail.com",
-      pass_envvar = "smtp_pass",
-      provider = "gmail"
+# preguntar
+respuesta <- menu(
+  choices = c("Sí", "No"),
+  title = cli::pluralize("¿Enviar {length(lista_correos)} correo{?s}?")
+)
+
+# enviar
+if (respuesta == 1) {
+  email |>
+    smtp_send(
+      from = "bastianolea@gmail.com",
+      to = "bastianolea@gmail.com",
+      bcc = lista_correos,
+      subject = asunto,
+      credentials = creds_envvar(
+        user = "bastianolea@gmail.com",
+        pass_envvar = "smtp_pass",
+        provider = "gmail"
+      )
     )
-  )
+}
