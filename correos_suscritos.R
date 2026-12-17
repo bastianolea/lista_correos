@@ -1,5 +1,6 @@
 library(DBI)
 library(dplyr)
+library(cli)
 
 # conectar
 db_con <- DBI::dbConnect(
@@ -27,4 +28,4 @@ correos <- registros |>
   # dejar sólo suscritos
   filter(accion == "suscribir")
 
-message("direcciones de correo suscritas: ", nrow(correos))
+cli_alert_success("direcciones de correo suscritas: {nrow(correos)}")
